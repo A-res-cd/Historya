@@ -1,0 +1,206 @@
+/* TASK-002: local, accessible styling foundation. No remote assets or fonts. */
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #172c28;
+  background-color: #edf2ed;
+  line-height: 1.6;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; min-width: 0; }
+
+:focus-visible { outline: 3px solid #075a58; outline-offset: 4px; }
+
+.app, .startup-fallback { min-height: 100vh; }
+
+.page-frame {
+  width: min(100% - 2rem, 1060px);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid #c9d6d0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3rem;
+  height: 3rem;
+  border-radius: 0.7rem;
+  background: #17483f;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.brand-name, .brand-subtitle, .eyebrow, .task-label,
+.notice-title, .site-footer p { margin: 0; }
+.brand-name { font-weight: 800; letter-spacing: 0.09em; line-height: 1.2; }
+.brand-subtitle { color: #354b45; font-size: 0.82rem; }
+.eyebrow {
+  color: #255e50;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.hero { max-width: 780px; padding-block: clamp(2.5rem, 9vw, 7.5rem); }
+.task-label {
+  display: inline-block;
+  margin-top: 1.3rem;
+  padding: 0.34rem 0.8rem;
+  color: #26483e;
+  border: 1px solid #a4bfb3;
+  border-radius: 100px;
+  background: #e0ebe4;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  max-width: 17ch;
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(2rem, 4.8vw, 4.35rem);
+  letter-spacing: -0.047em;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+.hero-intro {
+  max-width: 62ch;
+  margin: 0;
+  color: #344b46;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+
+/* TASK-003: native buttons, flexible labels and ordinary document flow. */
+button {
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1.15rem;
+  border: 2px solid #17483f;
+  border-radius: 0.6rem;
+  background: #17483f;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+button:hover { background: #0e332c; border-color: #0e332c; }
+button:active { background: #09261f; }
+.menu-actions { display: grid; gap: 0.8rem; margin-block: 2rem; max-width: 26rem; }
+.content-screen h1 { max-width: none; font-size: clamp(2rem, 4vw, 3rem); }
+.content-screen h2 { margin-top: 1.8rem; line-height: 1.3; }
+.content-screen p, .content-screen li { overflow-wrap: anywhere; }
+.content-screen ol { padding-left: 1.5rem; }
+.content-screen li + li { margin-top: 0.8rem; }
+.content-screen > button { margin-top: 1rem; }
+.chapter-list { list-style: none; padding: 0; margin-block: 1.5rem; }
+.chapter-list button { width: 100%; background: #fff; color: #172c28; }
+.chapter-list button:hover { background: #dceddf; }
+.chapter-list span { display: block; }
+.chapter-title { font-size: 1.2rem; margin-block: 0.3rem; }
+.chapter-period, .chapter-note { font-size: 0.85rem; }
+.chapter-note { margin-top: 0.65rem; color: #354b45; }
+
+/* TASK-005: text remains the learning interface; artwork can fill media slots later. */
+.story-text { white-space: pre-line; overflow-wrap: anywhere; }
+.story-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+.story-media { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
+.story-media > div { min-width: 0; }
+.story-media img { display: block; width: 100%; height: auto; border-radius: 0.6rem; }
+.portrait-slot img { max-width: 14rem; }
+.media-fallback { color: #354b45; font-size: 0.9rem; overflow-wrap: anywhere; }
+.dialogue-panel { padding: 1rem 1.2rem; background: #fff; border: 1px solid #ccd8d2; border-radius: 0.8rem; }
+.dialogue-panel p { margin: 0; }
+@media (max-width: 480px) {
+  .story-media { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .story-actions { flex-direction: column; align-items: stretch; }
+}
+
+.ready-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-top: 2.1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #87ab9c;
+  border-radius: 0.8rem;
+  background-color: #dceddf;
+  color: #173e30;
+}
+.ready-message strong { font-weight: 800; }
+.ready-dot {
+  flex: 0 0 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background-color: #1e765b;
+}
+
+.notice {
+  margin-top: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid #ccd8d2;
+  background: #fff;
+}
+.notice-title { font-weight: 800; }
+.notice p + p { margin: 0.4rem 0 0; color: #3c554e; }
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid #c9d6d0;
+  color: #405a52;
+  font-size: 0.78rem;
+}
+
+.startup-fallback {
+  display: grid;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+.fallback-card {
+  width: min(100%, 650px);
+  margin-inline: auto;
+  padding: clamp(1.3rem, 4vw, 3rem);
+  background: white;
+  border: 1px solid #c0d0c9;
+  border-radius: 1rem;
+}
+.fallback-card h1 { line-height: 1.2; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.fallback-note { color: #315b4f; font-weight: 700; }
+
+@media (max-width: 480px) {
+  .page-frame { width: calc(100% - 1.5rem); }
+  .site-header { padding-block: 1rem; }
+  .brand-mark { flex-basis: 2.6rem; height: 2.6rem; }
+  .hero { padding-block: 2.6rem; }
+  .ready-message { padding: 0.9rem; }
+  .site-footer { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,47 @@
+
+# ==========================================
+# HISTORYA - Git Ignore Configuration
+# ==========================================
+
+# OpenCode + Codex automation temporary output
+.ai-workflow/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Windows system files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Python environments and caches (if used)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node.js dependencies (if used)
+node_modules/
+.npm/
+
+# Local editor history
+.history/

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HISTORYA — Kasaysayan ng Pilipinas</title>
+  <meta name="description" content="HISTORYA: Filipino-first na larong pangkasaysayan para sa Araling Panlipunan. Bersiyong pang-unlad: menu at gabay pa lamang.">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <!-- Visible even when JavaScript is disabled, missing, or fails to initialize. -->
+  <div id="startup-fallback" class="startup-fallback" role="status" aria-live="polite">
+    <div class="fallback-card">
+      <p class="eyebrow">HISTORYA · Paunang pagbubukas</p>
+      <h1>Hindi pa nasisimulan ang application.</h1>
+      <p>Kung nananatili ang mensaheng ito, maaaring naka-disable ang JavaScript o may kulang na file.</p>
+      <p>Siguraduhing na-extract ang buong ZIP sa isang lokal na folder, pagkatapos ay buksan ang <strong>index.html</strong> gamit ang Chrome o Edge.</p>
+      <p class="fallback-note">Hindi kailangan ng internet o local server para sa shell na ito.</p>
+    </div>
+  </div>
+
+  <!-- Kept hidden until every required element is found and initialization succeeds. -->
+  <main id="historya-app" class="app" aria-label="HISTORYA" hidden>
+    <div class="page-frame">
+      <header class="site-header">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <div>
+          <p class="brand-name">HISTORYA</p>
+          <p class="brand-subtitle">Kasaysayan · Pag-unawa · Pagpapasya</p>
+        </div>
+      </header>
+
+      <section id="menu-screen" class="hero" data-screen aria-labelledby="historya-title">
+        <p class="eyebrow">Araling Panlipunan · Offline application</p>
+        <h1 id="historya-title" tabindex="-1">Tuklasin ang kasaysayan sa pamamagitan ng mga kuwento.</h1>
+        <p class="hero-intro">Isang pandagdag sa pag-aaral ng Araling Panlipunan sa Baitang 7, tungkol sa kasaysayan ng Pilipinas.</p>
+        <nav class="menu-actions" aria-label="Pangunahing menu">
+          <button id="start-button" type="button" data-open="chapters-screen">Simulan ang Laro</button>
+          <button id="chapters-button" type="button" data-open="chapters-screen">Mga Kabanata</button>
+          <button id="instructions-button" type="button" data-open="instructions-screen">Mga Panuto</button>
+          <button id="credits-button" type="button" data-open="credits-screen">Mga Pagkilala</button>
+        </nav>
+        <div class="notice">
+          <p class="notice-title">Bersiyong pang-unlad</p>
+          <p>Menu at gabay pa lamang ang magagamit. Hindi pa puwedeng laruin ang mga kabanata; hinihintay pa ang nasuring nilalaman.</p>
+        </div>
+      </section>
+
+      <section id="chapters-screen" class="hero content-screen" data-screen aria-labelledby="chapters-title" hidden>
+        <p class="eyebrow">Pumili ng paksa</p>
+        <h1 id="chapters-title" tabindex="-1">Mga Kabanata</h1>
+        <p>Lahat ng tatlong kabanata ay maaaring piliin sa anumang pagkakasunod-sunod. Wala pang laruin sa bersiyong ito.</p>
+        <ul class="chapter-list">
+          <li><button id="spanish-polo-button" type="button" data-scenario-id="spanish-polo">
+            <span class="chapter-period">Panahon ng kolonyalismong Espanyol</span>
+            <span class="chapter-title">Polo y Servicios</span>
+            <span class="chapter-note">Hindi pa magagamit</span>
+          </button></li>
+          <li><button id="american-education-button" type="button" data-scenario-id="american-education">
+            <span class="chapter-period">Panahon ng kolonyalismong Amerikano</span>
+            <span class="chapter-title">Edukasyon sa Ilalim ng Pamamahalang Amerikano</span>
+            <span lang="en">Education Under American Rule</span>
+            <span class="chapter-note">Hindi pa magagamit</span>
+          </button></li>
+          <li><button id="japanese-daily-life-button" type="button" data-scenario-id="japanese-daily-life">
+            <span class="chapter-period">Panahon ng pananakop ng Hapon</span>
+            <span class="chapter-title">Pang-araw-araw na Buhay sa Panahon ng Pananakop ng Hapon</span>
+            <span lang="en">Daily Life During the Japanese Occupation</span>
+            <span class="chapter-note">Hindi pa magagamit</span>
+          </button></li>
+        </ul>
+        <button type="button" data-menu-return>Bumalik sa Pangunahing Menu</button>
+      </section>
+
+      <section id="instructions-screen" class="hero content-screen" data-screen aria-labelledby="instructions-title" hidden>
+        <p class="eyebrow">Gabay</p>
+        <h1 id="instructions-title" tabindex="-1">Mga Panuto</h1>
+        <h2>Paglipat sa mga pahina</h2>
+        <p>Piliin ang Simulan ang Laro o Mga Kabanata upang makita ang tatlong paksa. Gamitin ang mga pindutang Bumalik upang bumalik sa menu.</p>
+        <p>Maaaring gumamit ng mouse o pindutin ang mga kontrol sa screen. Sa keyboard, gamitin ang Tab at Shift+Tab upang lumipat, at Enter o Space upang piliin ang pindutan. Ipinapakita ng balangkas kung nasaan ang pokus.</p>
+        <h2>Kapag handa na ang mga kabanata</h2>
+        <ol>
+          <li>Basahin ang panimula at usapan. Gamitin ang Susunod at Bumalik bago kumpirmahin ang pasya.</li>
+          <li>Pumili ng isa sa tatlong tugon. Suriin muna ito bago kumpirmahin; maaaring bumalik upang baguhin ang napili.</li>
+          <li>Basahin ang <strong>simuladong bunga</strong>: isang posibleng mangyari sa kathang sitwasyon. Hindi nito binabago ang tunay na kasaysayan.</li>
+          <li>Basahin ang <strong>Ano ang Totoong Nangyari?</strong> at mga sanggunian. Pareho ang paliwanag ng tunay na kasaysayan anuman ang napiling tugon.</li>
+          <li>Tingnan ang tanong sa pagninilay. Opsyonal ang pag-iisip o talakayan; walang isusulat o isusumiteng sagot. Piliin ang Tapusin ang Kabanata upang markahang natapos ito.</li>
+        </ol>
+        <h2>Pag-uulit at pag-unlad</h2>
+        <p>Sa buong laro, maaaring ulitin ang kabanata upang sumubok ng ibang tugon. Mananatili ang mga markang natapos habang bukas ang pahina, kahit lumipat o umulit. Mawawala ang mga ito kapag ni-refresh o muling binuksan ang pahina. Ang paglabas sa kabanata ay mag-aalis ng kasalukuyang takbo; magsisimula sa panimula kapag bumalik.</p>
+        <p>Walang marka, account, o naka-save na sagot. Hindi bahagi ng laro ang mga pormal na talatanungan sa pananaliksik.</p>
+        <button type="button" data-menu-return>Bumalik sa Pangunahing Menu</button>
+      </section>
+
+      <section id="credits-screen" class="hero content-screen" data-screen aria-labelledby="credits-title" hidden>
+        <p class="eyebrow">Mga pinagmulan</p>
+        <h1 id="credits-title" tabindex="-1">Mga Pagkilala</h1>
+        <h2>Disenyo at mga kagamitan</h2>
+        <p>Ang kasalukuyang interface ng HISTORYA ay gumagamit ng lokal na HTML, CSS, at JavaScript. Ang titik H at mga hugis ay teksto at CSS lamang. Ginagamit ang mga font na mayroon na sa aparato; walang dina-download na font.</p>
+        <p>Wala pang kasamang larawan, musika, o audio mula sa ibang pinagmulan.</p>
+        <h2>Mga sangguniang pangkasaysayan</h2>
+        <p>Wala pang inilakip na nasuring iskrip o sangguniang pangkasaysayan. Hindi pa ito bersiyong handa para sa paggamit ng mga mag-aaral.</p>
+        <p>Ilalagay dito at sa mga kabanata ang kumpletong sanggunian at mga pagkilala sa larawan o tunog kapag nasuri at naaprubahan na ang mga ito. Mababasa ang mga impormasyong iyon kahit walang internet.</p>
+        <button type="button" data-menu-return>Bumalik sa Pangunahing Menu</button>
+      </section>
+
+      <section id="unavailable-screen" class="hero content-screen" data-screen aria-labelledby="unavailable-title" hidden>
+        <p class="eyebrow">Bersiyong pang-unlad</p>
+        <h1 id="unavailable-title" tabindex="-1">Hindi pa magagamit ang kabanata.</h1>
+        <p id="unavailable-message">Wala pang kasamang nasuri at naaprubahang kuwento. Maaari mong tingnan ang ibang paksa o bumalik sa pangunahing menu.</p>
+        <button type="button" data-chapters-return>Bumalik sa Mga Kabanata</button>
+      </section>
+
+      <section id="intro-screen" class="hero content-screen" data-screen aria-labelledby="intro-title" hidden>
+        <p id="intro-period" class="eyebrow"></p>
+        <h1 id="intro-title" tabindex="-1">Panimula</h1>
+        <p id="intro-context" class="story-text"></p>
+        <div id="intro-objective-block">
+          <h2>Layunin sa Pag-aaral</h2>
+          <p id="intro-objective" class="story-text"></p>
+        </div>
+        <nav class="story-actions" aria-label="Mga kontrol ng panimula">
+          <button id="intro-back" type="button" data-story-move="back">Bumalik sa Mga Kabanata</button>
+          <button id="intro-next" type="button" data-story-move="next">Susunod: Simulan ang Usapan</button>
+          <button type="button" data-story-menu>Bumalik sa Pangunahing Menu</button>
+        </nav>
+      </section>
+
+      <section id="dialogue-screen" class="hero content-screen" data-screen aria-labelledby="dialogue-title" hidden>
+        <p id="dialogue-progress" class="eyebrow"></p>
+        <h1 id="dialogue-title" tabindex="-1"></h1>
+        <div class="story-media" aria-label="Mga opsyonal na larawan">
+          <div id="dialogue-background" class="background-slot"></div>
+          <div id="dialogue-portrait" class="portrait-slot"></div>
+        </div>
+        <div class="dialogue-panel"><p id="dialogue-text" class="story-text"></p></div>
+        <nav class="story-actions" aria-label="Mga kontrol ng usapan">
+          <button id="dialogue-back" type="button" data-story-move="back">Bumalik</button>
+          <button id="dialogue-next" type="button" data-story-move="next">Susunod</button>
+          <button type="button" data-story-chapters>Bumalik sa Mga Kabanata</button>
+          <button type="button" data-story-menu>Bumalik sa Pangunahing Menu</button>
+        </nav>
+      </section>
+
+      <section id="boundary-screen" class="hero content-screen" data-screen aria-labelledby="boundary-title" hidden>
+        <p class="eyebrow">Bersiyong pang-unlad</p>
+        <h1 id="boundary-title" tabindex="-1">Dito muna nagtatapos ang magagamit na bahagi.</h1>
+        <p>Hindi pa magagamit ang susunod na bahagi ng kabanata. Maaari kang bumalik sa usapan o pumili ng ibang kabanata. Hindi pa ito pagtatapos ng kabanata.</p>
+        <nav class="story-actions" aria-label="Mga kontrol sa pansamantalang hangganan">
+          <button id="boundary-back" type="button" data-story-move="back">Bumalik sa Huling Usapan</button>
+          <button type="button" data-story-chapters>Bumalik sa Mga Kabanata</button>
+          <button type="button" data-story-menu>Bumalik sa Pangunahing Menu</button>
+        </nav>
+      </section>
+
+      <footer class="site-footer">
+        <p>HISTORYA · Bersiyong pang-unlad</p>
+        <p>Walang kinakailangang online service.</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Classic scripts in explicit order; no ES modules, async scripts or fetch(). -->
+  <script src="./scripts/scenario-data.js"></script>
+  <script src="./scripts/scenario-validation.js"></script>
+  <script src="./scripts/scenario-registry.js"></script>
+  <script src="./scripts/shell.js"></script>
+  <script src="./scripts/story.js"></script>
+  <script src="./scripts/navigation.js"></script>
+  <script src="./scripts/init.js"></script>
+</body>
+</html>

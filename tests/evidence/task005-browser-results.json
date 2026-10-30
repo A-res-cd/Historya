@@ -1,0 +1,105 @@
+{
+  "authorizationDate": "2026-10-29",
+  "verificationDate": "2026-10-29",
+  "command": "node tests/browser-task005.cjs",
+  "os": "10.0.26200",
+  "method": "Headless Chrome/Edge, disposable profiles, --no-sandbox for agent renderer compatibility, browser offline emulation before app launch. Synthetic test records injected only into isolated browser contexts; actual page zoom set through disposable browser settings.",
+  "browsers": [
+    {
+      "browser": "chrome",
+      "version": "Chrome/156.0.8078.48",
+      "result": "PASS",
+      "checks": [
+        "shared intro/dialogue across three slots and variable slide counts",
+        "bounded Next/Back and temporary noncompletion boundary",
+        "keyboard/focus, held Enter, double-click and hidden controls",
+        "exit/re-entry and invalid/version-changed run recovery",
+        "missing backgrounds/portraits, absent catalog references and late image callbacks",
+        "synthetic local image loads",
+        "plain-text rendering",
+        "360 CSS px reflow",
+        "actual 200% browser zoom",
+        "reduced-motion setting",
+        "previous menu/registry gating and startup fallback",
+        "offline-emulated local files; no external app requests"
+      ],
+      "zoom": {
+        "factor": 2,
+        "outerWidth": 1280,
+        "innerWidth": 631,
+        "dpr": 2
+      },
+      "textContrastRatio": 14.712633254799211,
+      "requests": [
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/index.html",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/styles/main.css",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/scenario-data.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/scenario-validation.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/scenario-registry.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/shell.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/story.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/navigation.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/init.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/tests/fixtures/nonexistent-background.png",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/tests/fixtures/nonexistent-portrait.png",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/tests/fixtures/media-synthetic.svg"
+      ]
+    },
+    {
+      "browser": "edge",
+      "version": "Edg/156.0.4314.50",
+      "result": "PASS",
+      "checks": [
+        "shared intro/dialogue across three slots and variable slide counts",
+        "bounded Next/Back and temporary noncompletion boundary",
+        "keyboard/focus, held Enter, double-click and hidden controls",
+        "exit/re-entry and invalid/version-changed run recovery",
+        "missing backgrounds/portraits, absent catalog references and late image callbacks",
+        "synthetic local image loads",
+        "plain-text rendering",
+        "360 CSS px reflow",
+        "actual 200% browser zoom",
+        "reduced-motion setting",
+        "previous menu/registry gating and startup fallback",
+        "offline-emulated local files; no external app requests"
+      ],
+      "zoom": {
+        "factor": 2,
+        "outerWidth": 1280,
+        "innerWidth": 627,
+        "dpr": 2
+      },
+      "textContrastRatio": 14.712633254799211,
+      "requests": [
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/index.html",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/styles/main.css",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/scenario-data.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/scenario-validation.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/scenario-registry.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/shell.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/story.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/navigation.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/scripts/init.js",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/tests/fixtures/nonexistent-background.png",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/tests/fixtures/nonexistent-portrait.png",
+        "file:///C:/Users/Amy%20Sapin/OneDrive/Desktop/a/sideproject/HISTORYA/tests/fixtures/media-synthetic.svg"
+      ]
+    }
+  ],
+  "hashes": {
+    "index.html": "ce291bf994672af6e49aa31a5ddef5bdc61d53cf7796ad12879a6f1982f9f8ff",
+    "styles/main.css": "e90a32c643393d3169c4ab00974d531a50ddbd6fb445a1e9d224b9bba1c089a9",
+    "scripts/scenario-data.js": "cd83b85822fa61ca3af755cf149bd6e7c89a19d822b3e83d7dd685425c11de55",
+    "scripts/scenario-validation.js": "2ccbf98e4cd93416ad1340e6590c67faefea35d6d998565b42b003686adb0f58",
+    "scripts/scenario-registry.js": "6eb44eda668bb8c11f69062880617a74b3b68461899d36cc2e62e5c8d2e47115",
+    "scripts/story.js": "c940b43830c97ad9c5fdceb7e21e9039defacca92671b8c8c0ee6bff24e55b24",
+    "scripts/shell.js": "e3f83dea3b8912fef376259e49f8a7ae9ec3a01b8a38d5bdc12d5ca379cbc47f",
+    "scripts/navigation.js": "80435701c44fdf2ef33b2e1e083638c774dc04da6b60ac553fc91d5c220fa519",
+    "scripts/init.js": "292bad5728a4a306d041e34c2d9a6f99dbeb2e1e83e44133d271e3e44515decc"
+  },
+  "notRun": [
+    "Real historical scripts/educator approval: none supplied",
+    "Decisions, consequences, reflection, completion, badges or replay: TASK-006 onward not authorized",
+    "Physical network-disconnected final ZIP on school hardware: later release verification"
+  ]
+}
