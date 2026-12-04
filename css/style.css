@@ -1,0 +1,798 @@
+/* ==========================================
+   1. GLOBAL STYLING
+   ========================================== */
+
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  color: #24382f;
+  background: #eef0e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+
+h2 {
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+.muted {
+  color: #5e685f;
+}
+
+/* ==========================================
+   2. SCREEN LAYOUT AND VISIBILITY
+   ========================================== */
+
+/* Shared layout for every section with class="game-screen".
+   JavaScript adds/removes .hidden so only one screen is visible.
+   Future image example (comment only; no image is loaded now):
+   #menu { background-image: url("../assets/backgrounds/menu.png"); }
+   #scenario { background-image: url("../assets/backgrounds/scene.png"); } */
+
+main {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+.game-screen {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #fffdf7;
+  border: 0;
+  padding: 32px;
+  min-height: 100dvh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#notice:empty, #reflection-error:empty {
+  display: none;
+}
+
+#notice {
+  margin: 0;
+}
+
+#notice:not(:empty) {
+  padding: 12px 24px;
+}
+
+#notice, #reflection-error {
+  color: #8a351e;
+}
+
+
+/* The five sketch layouts fill the viewport without outer page chrome. */
+.wireframe-screen {
+  max-width: none;
+  min-height: 540px;
+  padding: 24px;
+  overflow-wrap: break-word;
+}
+
+.wireframe-screen > * {
+  min-width: 0;
+}
+
+/* Empty art regions are labels, never interactive controls or overlay layers. */
+.artwork-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #8a948a;
+  background: #f0f1ec;
+  color: #59645b;
+  padding: 24px;
+  text-align: center;
+  min-width: 0;
+}
+
+.artwork-placeholder p {
+  margin: 0;
+}
+
+.scroll-panel:focus-visible {
+  outline: 3px solid #b16a16;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   3. MAIN MENU LAYOUT
+   ========================================== */
+
+/* Left art: 58%. The right column keeps logo and actions aligned. */
+.menu-layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: 24px;
+}
+
+.menu-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-left > button {
+  align-self: flex-start;
+}
+
+.menu-artwork {
+  flex: 1;
+  min-height: 280px;
+}
+
+/* 82% of the right column is about one third of the whole screen. */
+.menu-right {
+  width: 82%;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logo-placeholder {
+  padding: 16px;
+  border: 1px dashed #8a948a;
+  text-align: center;
+}
+
+.logo-placeholder h1 {
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: 3px;
+  margin: 10px 0;
+}
+
+.logo-placeholder p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.placeholder-caption {
+  color: #59645b;
+  font-size: 12px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-buttons button {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  text-align: center;
+}
+
+.menu-note {
+  margin: 0;
+  font-size: 13px;
+}
+
+.secondary-button {
+  font-size: 14px;
+  padding: 8px 14px;
+}
+
+.menu-exit {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+/* ==========================================
+   4. CHAPTER SELECTION LAYOUT
+   ========================================== */
+
+/* The shared cards class remains available for dynamically generated content. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.chapter-layout {
+  /* One variable keeps the artwork area and disclaimer transition in sync. */
+  --chapter-background: #eee6d9;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* Temporary chapter colors; future background images can use these selectors. */
+.chapter-layout[data-preview-chapter="spanish"] {
+  --chapter-background: #eee6d9;
+}
+
+.chapter-layout[data-preview-chapter="american"] {
+  --chapter-background: #dfe9ee;
+}
+
+.chapter-layout[data-preview-chapter="japanese"] {
+  --chapter-background: #e5e8df;
+}
+
+.chapter-main {
+  background: var(--chapter-background);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  min-height: 380px;
+  flex: 1;
+}
+
+.chapter-heading {
+  text-align: center;
+}
+
+.chapter-heading h2 {
+  margin-bottom: 6px;
+  font-size: clamp(24px, 2.6vw, 36px);
+  text-transform: uppercase;
+}
+
+.chapter-heading p {
+  margin: 0;
+}
+
+.chapter-artwork {
+  flex-direction: column;
+  gap: 12px;
+  background: transparent;
+  flex: 1;
+  min-height: 90px;
+}
+
+#chapter-preview-title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Three equal cards, with progress and their existing selection buttons. */
+#chapter-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #69796b;
+  border-radius: 16px;
+  background: #f5f7ef;
+  margin: 0;
+  gap: 12px;
+  text-align: left;
+}
+
+.chapter-card-title {
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.chapter-card span {
+  display: block;
+}
+
+.chapter-card-status {
+  margin-top: auto;
+  font-weight: bold;
+}
+
+.chapter-card[aria-pressed="true"] {
+  border-color: #294c38;
+  box-shadow: inset 0 0 0 2px #294c38;
+}
+
+.chapter-actions {
+  text-align: center;
+}
+
+.chapter-actions p {
+  margin: 0 0 12px;
+}
+
+#chapter-continue {
+  min-width: 220px;
+  max-width: 100%;
+  margin: 0;
+  text-align: center;
+  background: #294c38;
+  color: white;
+}
+
+/* This is normal document flow: the gradient can never cover a card. */
+.chapter-disclaimer {
+  padding: 64px 32px 24px;
+  min-height: 200px;
+  background: linear-gradient(to bottom, var(--chapter-background), #202521 48px, #101410);
+  color: #f5f7f1;
+  text-align: center;
+}
+
+.chapter-disclaimer p {
+  max-width: 900px;
+  margin: 10px auto;
+}
+
+/* ==========================================
+   5. YUGTO SELECTION LAYOUT
+   ========================================== */
+
+/* The sidebar is 28% wide. Chapter information and art fill the right. */
+.yugto-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 28%) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "stages summary" "stages art";
+  gap: 24px;
+  height: 100dvh;
+  min-height: 540px;
+  max-height: none;
+}
+
+.yugto-summary {
+  grid-area: summary;
+  text-align: center;
+}
+
+.yugto-summary p {
+  margin: 0;
+}
+
+.yugto-summary h2 {
+  font-size: clamp(24px, 2.6vw, 36px);
+}
+
+.yugto-panel {
+  grid-area: stages;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #69796b;
+  padding: 18px;
+  min-height: 0;
+}
+
+.yugto-panel h3 {
+  margin: 0 0 12px;
+}
+
+.yugto-panel > p {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+#yugto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 4px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+#yugto-list button {
+  flex-shrink: 0;
+  margin: 0;
+  min-height: 80px;
+  width: 100%;
+  white-space: pre-line;
+}
+
+.yugto-artwork {
+  grid-area: art;
+}
+
+/* ==========================================
+   6. GAMEPLAY / DECISION LAYOUT
+   ========================================== */
+
+.eyebrow, .context {
+  font-size: 13px;
+  color: #536451;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* The left scene and decisions use about 62%; the story panel uses about 34%.
+   The screen fills the viewport; longer text scrolls inside the story panel. */
+.scenario-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  grid-template-rows: auto minmax(80px, 1fr) auto;
+  grid-template-areas: "back narrative" "art narrative" "choices narrative";
+  gap: 16px 24px;
+  height: 100dvh;
+  min-height: 540px;
+  max-height: none;
+}
+
+.scenario-back {
+  grid-area: back;
+}
+
+.scenario-back button {
+  margin: 0;
+}
+
+.scenario-artwork {
+  grid-area: art;
+}
+
+.scenario-panel {
+  grid-area: narrative;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid #69796b;
+  background: #f5f7ef;
+  padding: 22px;
+}
+
+.scenario-panel h2 {
+  line-height: 1.35;
+}
+
+/* No fixed button height: long English and Filipino choices can wrap. */
+#scenario #choices {
+  grid-area: choices;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  width: 95%;
+}
+
+#scenario .choice-button {
+  margin: 0;
+  min-height: 48px;
+  padding: 10px 16px;
+}
+
+/* ==========================================
+   7. BUTTONS AND DECISIONS
+   ========================================== */
+
+/* Keep real buttons and visible focus outlines when adding button images later. */
+
+button {
+  font: inherit;
+  padding: 11px 18px;
+  margin: 6px 6px 6px 0;
+  border: 1px solid #526a56;
+  background: #f5f7ef;
+  color: #24382f;
+  cursor: pointer;
+  text-align: left;
+}
+
+button:hover:not(:disabled) {
+  background: #dfe8d5;
+}
+
+button:focus-visible, textarea:focus-visible {
+  outline: 3px solid #b16a16;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+#start, #intro-next, #to-history, #to-reflection, button[type=submit] {
+  background: #294c38;
+  color: white;
+}
+
+.choice-button {
+  width: 100%;
+}
+
+.choices {
+  display: grid;
+  margin: 20px 0;
+}
+
+/* ==========================================
+   8. CONSEQUENCES AND EFFECTS
+   ========================================== */
+
+/* Text labels accompany colors so meaning does not depend on color alone. */
+
+#effects {
+  padding-left: 0;
+  list-style: none;
+}
+
+#effects li {
+  margin: 10px 0;
+  padding: 12px;
+  border-left: 5px solid;
+}
+
+.effect-positive {
+  background: #e9f3e7;
+  border-color: #327444;
+  color: #234e2d;
+}
+
+.effect-mixed {
+  background: #fff0da;
+  border-color: #ab6514;
+  color: #704211;
+}
+
+.effect-negative {
+  background: #fbe9e5;
+  border-color: #b24331;
+  color: #842e23;
+}
+
+/* ==========================================
+   9. HISTORICAL EXPLANATION
+   ========================================== */
+
+/* The same callout also labels hypothetical outcomes on the consequence screen. */
+
+.callout {
+  background: #f4efdc;
+  padding: 16px;
+  border-left: 4px solid #a77b35;
+}
+
+/* Keep the paragraph breaks written in the researched narrative and explanation. */
+#story, #explanation {
+  white-space: pre-line;
+}
+
+/* ==========================================
+   10. REFLECTION LAYOUT
+   ========================================== */
+
+label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #697a65;
+  resize: vertical;
+}
+
+.reflection-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+}
+
+.reflection-back button {
+  margin: 0;
+}
+
+.reflection-artwork {
+  flex: 1;
+  min-height: 190px;
+}
+
+/* The sketch's wide bottom panel remains in flow, so longer questions expand it. */
+.reflection-panel {
+  width: 94%;
+  margin: auto auto 0;
+  padding: 24px;
+  border: 1px solid #69796b;
+  background: #f5f7ef;
+}
+
+.reflection-panel .context {
+  margin-top: 0;
+}
+
+#reflection-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+#reflection-questions {
+  margin: 0;
+  padding-left: 24px;
+}
+
+#reflection-questions li + li {
+  margin-top: 12px;
+}
+
+.reflection-answer {
+  min-width: 0;
+}
+
+.reflection-answer textarea {
+  min-height: 130px;
+}
+
+.reflection-answer #character-count {
+  margin: 6px 0;
+}
+
+/* ==========================================
+   11. SETTINGS AND CREDITS
+   ========================================== */
+
+/* Settings and credits use the shared screen and button styles above. */
+
+
+/* ==========================================
+   12. LANGUAGE SELECTOR
+   ========================================== */
+
+/* Language changes are available inside Settings. */
+.language-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0;
+}
+
+.language-control label {
+  margin: 0;
+}
+
+.language-control select {
+  font: inherit;
+  padding: 6px;
+  color: #24382f;
+  background: #fffdf7;
+}
+
+.language-control select:focus-visible {
+  outline: 3px solid #b16a16;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   13. RESPONSIVE ADJUSTMENTS
+   ========================================== */
+
+/* Below desktop landscape width, reading order takes priority over empty art. */
+@media (max-width: 1000px) {
+  .wireframe-screen {
+    height: auto;
+    max-height: none;
+    min-height: 100dvh;
+  }
+
+  .menu-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-right {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .menu-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .menu-artwork {
+    min-height: 150px;
+  }
+
+  #chapter-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter-artwork {
+    min-height: 100px;
+  }
+
+  .yugto-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "summary" "stages" "art";
+  }
+
+  #yugto-list {
+    max-height: 420px;
+    flex: auto;
+  }
+
+  .yugto-artwork {
+    min-height: 130px;
+  }
+
+  .scenario-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "back" "narrative" "art" "choices";
+  }
+
+  .scenario-panel {
+    overflow-y: visible;
+  }
+
+  .scenario-artwork {
+    min-height: 100px;
+  }
+
+  #scenario #choices {
+    width: 100%;
+  }
+
+  .reflection-artwork {
+    min-height: 110px;
+  }
+
+  .reflection-panel {
+    width: 100%;
+  }
+
+  #reflection-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .game-screen {
+    padding: 22px;
+  }
+
+  .wireframe-screen {
+    padding: 18px;
+  }
+
+  .chapter-layout {
+    padding: 0;
+  }
+
+  .chapter-main, .chapter-disclaimer, .reflection-panel, .scenario-panel {
+    padding: 20px;
+  }
+
+  .chapter-disclaimer {
+    padding-top: 64px;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}

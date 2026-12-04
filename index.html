@@ -1,173 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fil">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>HISTORYA — Kasaysayan ng Pilipinas</title>
-  <meta name="description" content="HISTORYA: Filipino-first na larong pangkasaysayan para sa Araling Panlipunan. Bersiyong pang-unlad: menu at gabay pa lamang.">
-  <link rel="stylesheet" href="./styles/main.css">
-</head>
-<body>
-  <!-- Visible even when JavaScript is disabled, missing, or fails to initialize. -->
-  <div id="startup-fallback" class="startup-fallback" role="status" aria-live="polite">
-    <div class="fallback-card">
-      <p class="eyebrow">HISTORYA · Paunang pagbubukas</p>
-      <h1>Hindi pa nasisimulan ang application.</h1>
-      <p>Kung nananatili ang mensaheng ito, maaaring naka-disable ang JavaScript o may kulang na file.</p>
-      <p>Siguraduhing na-extract ang buong ZIP sa isang lokal na folder, pagkatapos ay buksan ang <strong>index.html</strong> gamit ang Chrome o Edge.</p>
-      <p class="fallback-note">Hindi kailangan ng internet o local server para sa shell na ito.</p>
-    </div>
-  </div>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-fil="HISTORYA — Phase 1">HISTORYA — Phase 1
+    </title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/game.js">
+    </script>
+  </head>
+  <body>
+    <main>
+      <p id="notice" role="status" aria-live="polite" data-fil="Binabasa ang laro…">Binabasa ang laro…
+      </p>
 
-  <!-- Kept hidden until every required element is found and initialization succeeds. -->
-  <main id="historya-app" class="app" aria-label="HISTORYA" hidden>
-    <div class="page-frame">
-      <header class="site-header">
-        <div class="brand-mark" aria-hidden="true">H</div>
-        <div>
-          <p class="brand-name">HISTORYA</p>
-          <p class="brand-subtitle">Kasaysayan · Pag-unawa · Pagpapasya</p>
+      <!-- ======================================
+           SCREEN 1: MENU
+           ====================================== -->
+      <section id="menu" class="game-screen wireframe-screen menu-layout">
+        <!-- Left: Credits and a noninteractive space for future art. -->
+        <div class="menu-left">
+          <button class="secondary-button" data-screen="credits" data-fil="Mga Nakagawa">Mga Nakagawa</button>
+          <div class="artwork-placeholder menu-artwork">
+            <p data-fil="Larawan / background sa hinaharap">Larawan / background sa hinaharap</p>
+          </div>
         </div>
-      </header>
 
-      <section id="menu-screen" class="hero" data-screen aria-labelledby="historya-title">
-        <p class="eyebrow">Araling Panlipunan · Offline application</p>
-        <h1 id="historya-title" tabindex="-1">Tuklasin ang kasaysayan sa pamamagitan ng mga kuwento.</h1>
-        <p class="hero-intro">Isang pandagdag sa pag-aaral ng Araling Panlipunan sa Baitang 7, tungkol sa kasaysayan ng Pilipinas.</p>
-        <nav class="menu-actions" aria-label="Pangunahing menu">
-          <button id="start-button" type="button" data-open="chapters-screen">Simulan ang Laro</button>
-          <button id="chapters-button" type="button" data-open="chapters-screen">Mga Kabanata</button>
-          <button id="instructions-button" type="button" data-open="instructions-screen">Mga Panuto</button>
-          <button id="credits-button" type="button" data-open="credits-screen">Mga Pagkilala</button>
-        </nav>
-        <div class="notice">
-          <p class="notice-title">Bersiyong pang-unlad</p>
-          <p>Menu at gabay pa lamang ang magagamit. Hindi pa puwedeng laruin ang mga kabanata; hinihintay pa ang nasuring nilalaman.</p>
+        <!-- Right: the logo and four primary actions share the same width. -->
+        <div class="menu-right">
+          <div class="logo-placeholder">
+            <p class="placeholder-caption" data-fil="Logo ng HISTORYA sa hinaharap">Logo ng HISTORYA sa hinaharap</p>
+            <h1 data-fil="HISTORYA">HISTORYA</h1>
+            <p data-fil="Paglalakbay sa Panahon ng Kolonyalismo at Imperyalismo sa Pilipinas">Paglalakbay sa Panahon ng Kolonyalismo at Imperyalismo sa Pilipinas</p>
+          </div>
+          <div class="menu-buttons">
+            <button id="start" disabled data-fil="Simulan ang Laro">Simulan ang Laro</button>
+            <button id="chapters-button" disabled data-fil="Pumili ng Kabanata">Pumili ng Kabanata</button>
+            <button data-screen="settings" data-fil="Mga Setting">Mga Setting</button>
+            <button data-screen="intro" data-fil="Paglalakbay sa Aralin">Paglalakbay sa Aralin</button>
+          </div>
+          <p class="muted menu-note" data-fil="Pilot na araling pangkasaysayan; simulado ang mga desisyon. May mock content pa sa ibang yugto.">Pilot na araling pangkasaysayan; simulado ang mga desisyon. May mock content pa sa ibang yugto.</p>
+          <button class="secondary-button menu-exit" data-screen="exit" data-fil="Lumabas">Lumabas</button>
         </div>
       </section>
 
-      <section id="chapters-screen" class="hero content-screen" data-screen aria-labelledby="chapters-title" hidden>
-        <p class="eyebrow">Pumili ng paksa</p>
-        <h1 id="chapters-title" tabindex="-1">Mga Kabanata</h1>
-        <p>Lahat ng tatlong kabanata ay maaaring piliin sa anumang pagkakasunod-sunod. Wala pang laruin sa bersiyong ito.</p>
-        <ul class="chapter-list">
-          <li><button id="spanish-polo-button" type="button" data-scenario-id="spanish-polo">
-            <span class="chapter-period">Panahon ng kolonyalismong Espanyol</span>
-            <span class="chapter-title">Polo y Servicios</span>
-            <span class="chapter-note">Hindi pa magagamit</span>
-          </button></li>
-          <li><button id="american-education-button" type="button" data-scenario-id="american-education">
-            <span class="chapter-period">Panahon ng kolonyalismong Amerikano</span>
-            <span class="chapter-title">Edukasyon sa Ilalim ng Pamamahalang Amerikano</span>
-            <span lang="en">Education Under American Rule</span>
-            <span class="chapter-note">Hindi pa magagamit</span>
-          </button></li>
-          <li><button id="japanese-daily-life-button" type="button" data-scenario-id="japanese-daily-life">
-            <span class="chapter-period">Panahon ng pananakop ng Hapon</span>
-            <span class="chapter-title">Pang-araw-araw na Buhay sa Panahon ng Pananakop ng Hapon</span>
-            <span lang="en">Daily Life During the Japanese Occupation</span>
-            <span class="chapter-note">Hindi pa magagamit</span>
-          </button></li>
-        </ul>
-        <button type="button" data-menu-return>Bumalik sa Pangunahing Menu</button>
+      <!-- ======================================
+           SCREEN 2: INTRO
+           ====================================== -->
+      <section id="intro" class="game-screen hidden">
+        <h2 data-fil="Maligayang pagdating!">Maligayang pagdating!</h2>
+
+        <p data-fil="Pumili ng kabanata at yugto. Bukas ang bawat kabanata nang hiwalay. Unang yugto lamang ang bukas sa bawat kabanata.">Pumili ng kabanata at yugto. Bukas ang bawat kabanata nang hiwalay. Unang yugto lamang ang bukas sa bawat kabanata.</p>
+        <p data-fil="Basahin ang sitwasyon at pumili ng isang desisyon: A, B, o C. May apat na posibleng epekto ang bawat pagpili; hindi hatol sa kasaysayan ang mga kulay. Bawat pagpili ay may simulado at kathang-isip na bunga.">Basahin ang sitwasyon at pumili ng isang desisyon: A, B, o C. May apat na posibleng epekto ang bawat pagpili; hindi hatol sa kasaysayan ang mga kulay. Bawat pagpili ay may simulado at kathang-isip na bunga.</p>
+        <p data-fil="Sa &quot;Ano ang Totoong Nangyari?&quot;, makikita ang paliwanag batay sa sanggunian para sa pilot. Placeholder pa ang ibang yugto. Kailangan pa ng pagsusuri ng guro ang nilalaman.">Sa &quot;Ano ang Totoong Nangyari?&quot;, makikita ang paliwanag batay sa sanggunian para sa pilot. Placeholder pa ang ibang yugto. Kailangan pa ng pagsusuri ng guro ang nilalaman.</p>
+        <p data-fil="Sagutin ang tatlong tanong sa iisang pagninilay (hanggang 500 character). Tapusin ang lahat ng scenario upang makumpleto ang yugto at mabuksan ang kasunod nito.">Sagutin ang tatlong tanong sa iisang pagninilay (hanggang 500 character). Tapusin ang lahat ng scenario upang makumpleto ang yugto at mabuksan ang kasunod nito.</p>
+        
+        <button id="intro-next" disabled data-fil="Susunod">Susunod</button>
+        <button data-screen="menu" data-fil="Bumalik">Bumalik</button>
       </section>
 
-      <section id="instructions-screen" class="hero content-screen" data-screen aria-labelledby="instructions-title" hidden>
-        <p class="eyebrow">Gabay</p>
-        <h1 id="instructions-title" tabindex="-1">Mga Panuto</h1>
-        <h2>Paglipat sa mga pahina</h2>
-        <p>Piliin ang Simulan ang Laro o Mga Kabanata upang makita ang tatlong paksa. Gamitin ang mga pindutang Bumalik upang bumalik sa menu.</p>
-        <p>Maaaring gumamit ng mouse o pindutin ang mga kontrol sa screen. Sa keyboard, gamitin ang Tab at Shift+Tab upang lumipat, at Enter o Space upang piliin ang pindutan. Ipinapakita ng balangkas kung nasaan ang pokus.</p>
-        <h2>Kapag handa na ang mga kabanata</h2>
-        <ol>
-          <li>Basahin ang panimula at usapan. Gamitin ang Susunod at Bumalik bago kumpirmahin ang pasya.</li>
-          <li>Pumili ng isa sa tatlong tugon. Suriin muna ito bago kumpirmahin; maaaring bumalik upang baguhin ang napili.</li>
-          <li>Basahin ang <strong>simuladong bunga</strong>: isang posibleng mangyari sa kathang sitwasyon. Hindi nito binabago ang tunay na kasaysayan.</li>
-          <li>Basahin ang <strong>Ano ang Totoong Nangyari?</strong> at mga sanggunian. Pareho ang paliwanag ng tunay na kasaysayan anuman ang napiling tugon.</li>
-          <li>Tingnan ang tanong sa pagninilay. Opsyonal ang pag-iisip o talakayan; walang isusulat o isusumiteng sagot. Piliin ang Tapusin ang Kabanata upang markahang natapos ito.</li>
-        </ol>
-        <h2>Pag-uulit at pag-unlad</h2>
-        <p>Sa buong laro, maaaring ulitin ang kabanata upang sumubok ng ibang tugon. Mananatili ang mga markang natapos habang bukas ang pahina, kahit lumipat o umulit. Mawawala ang mga ito kapag ni-refresh o muling binuksan ang pahina. Ang paglabas sa kabanata ay mag-aalis ng kasalukuyang takbo; magsisimula sa panimula kapag bumalik.</p>
-        <p>Walang marka, account, o naka-save na sagot. Hindi bahagi ng laro ang mga pormal na talatanungan sa pananaliksik.</p>
-        <button type="button" data-menu-return>Bumalik sa Pangunahing Menu</button>
-      </section>
-
-      <section id="credits-screen" class="hero content-screen" data-screen aria-labelledby="credits-title" hidden>
-        <p class="eyebrow">Mga pinagmulan</p>
-        <h1 id="credits-title" tabindex="-1">Mga Pagkilala</h1>
-        <h2>Disenyo at mga kagamitan</h2>
-        <p>Ang kasalukuyang interface ng HISTORYA ay gumagamit ng lokal na HTML, CSS, at JavaScript. Ang titik H at mga hugis ay teksto at CSS lamang. Ginagamit ang mga font na mayroon na sa aparato; walang dina-download na font.</p>
-        <p>Wala pang kasamang larawan, musika, o audio mula sa ibang pinagmulan.</p>
-        <h2>Mga sangguniang pangkasaysayan</h2>
-        <p>Wala pang inilakip na nasuring iskrip o sangguniang pangkasaysayan. Hindi pa ito bersiyong handa para sa paggamit ng mga mag-aaral.</p>
-        <p>Ilalagay dito at sa mga kabanata ang kumpletong sanggunian at mga pagkilala sa larawan o tunog kapag nasuri at naaprubahan na ang mga ito. Mababasa ang mga impormasyong iyon kahit walang internet.</p>
-        <button type="button" data-menu-return>Bumalik sa Pangunahing Menu</button>
-      </section>
-
-      <section id="unavailable-screen" class="hero content-screen" data-screen aria-labelledby="unavailable-title" hidden>
-        <p class="eyebrow">Bersiyong pang-unlad</p>
-        <h1 id="unavailable-title" tabindex="-1">Hindi pa magagamit ang kabanata.</h1>
-        <p id="unavailable-message">Wala pang kasamang nasuri at naaprubahang kuwento. Maaari mong tingnan ang ibang paksa o bumalik sa pangunahing menu.</p>
-        <button type="button" data-chapters-return>Bumalik sa Mga Kabanata</button>
-      </section>
-
-      <section id="intro-screen" class="hero content-screen" data-screen aria-labelledby="intro-title" hidden>
-        <p id="intro-period" class="eyebrow"></p>
-        <h1 id="intro-title" tabindex="-1">Panimula</h1>
-        <p id="intro-context" class="story-text"></p>
-        <div id="intro-objective-block">
-          <h2>Layunin sa Pag-aaral</h2>
-          <p id="intro-objective" class="story-text"></p>
+      <!-- ======================================
+           SCREEN 3: CHAPTERS
+           ====================================== -->
+      <section id="chapters" class="game-screen hidden wireframe-screen chapter-layout">
+        <div class="chapter-main">
+          <div class="chapter-heading">
+            <h2 id="chapter-selection-title" data-fil="Pumili ng Kabanata">Pumili ng Kabanata</h2>
+            <p data-fil="Pumili ng panahong pangkasaysayan para sa iyong paglalakbay.">Pumili ng panahong pangkasaysayan para sa iyong paglalakbay.</p>
+          </div>
+          <div class="artwork-placeholder chapter-artwork">
+            <p id="chapter-preview-title" aria-live="polite"></p>
+            <p data-fil="Ilustrasyon ng mga kabanata sa hinaharap">Ilustrasyon ng mga kabanata sa hinaharap</p>
+          </div>
+          <!-- Cards toggle this background; Continue opens the selected chapter. -->
+          <div id="chapter-list" class="cards" role="group" aria-labelledby="chapter-selection-title"></div>
+          <div class="chapter-actions">
+            <p data-fil="Pumili ng kard upang baguhin ang background, saka magpatuloy.">Pumili ng kard upang baguhin ang background, saka magpatuloy.</p>
+            <button id="chapter-continue" disabled data-fil="Magpatuloy">Magpatuloy</button>
+          </div>
         </div>
-        <nav class="story-actions" aria-label="Mga kontrol ng panimula">
-          <button id="intro-back" type="button" data-story-move="back">Bumalik sa Mga Kabanata</button>
-          <button id="intro-next" type="button" data-story-move="next">Susunod: Simulan ang Usapan</button>
-          <button type="button" data-story-menu>Bumalik sa Pangunahing Menu</button>
-        </nav>
-      </section>
-
-      <section id="dialogue-screen" class="hero content-screen" data-screen aria-labelledby="dialogue-title" hidden>
-        <p id="dialogue-progress" class="eyebrow"></p>
-        <h1 id="dialogue-title" tabindex="-1"></h1>
-        <div class="story-media" aria-label="Mga opsyonal na larawan">
-          <div id="dialogue-background" class="background-slot"></div>
-          <div id="dialogue-portrait" class="portrait-slot"></div>
+        <!-- This lower region stays in normal flow, below the cards. -->
+        <div class="chapter-disclaimer">
+          <h3 data-fil="Paalalang pang-edukasyon">Paalalang pang-edukasyon</h3>
+          <p data-fil="Mga kabanata - historikal na draft ang Spanish Yugto 1; prototype pa ang ibang yugto.">Mga kabanata - historikal na draft ang Spanish Yugto 1; prototype pa ang ibang yugto.</p>
+          <p data-fil="Pagsang-ayon at pagkilala: nakabinbin ang pagsusuri ng guro. Wala pang ipinapahayag na pag-endorso ng paaralan.">Pagsang-ayon at pagkilala: nakabinbin ang pagsusuri ng guro. Wala pang ipinapahayag na pag-endorso ng paaralan.</p>
+          <button data-screen="menu" data-fil="Bumalik">Bumalik</button>
         </div>
-        <div class="dialogue-panel"><p id="dialogue-text" class="story-text"></p></div>
-        <nav class="story-actions" aria-label="Mga kontrol ng usapan">
-          <button id="dialogue-back" type="button" data-story-move="back">Bumalik</button>
-          <button id="dialogue-next" type="button" data-story-move="next">Susunod</button>
-          <button type="button" data-story-chapters>Bumalik sa Mga Kabanata</button>
-          <button type="button" data-story-menu>Bumalik sa Pangunahing Menu</button>
-        </nav>
       </section>
 
-      <section id="boundary-screen" class="hero content-screen" data-screen aria-labelledby="boundary-title" hidden>
-        <p class="eyebrow">Bersiyong pang-unlad</p>
-        <h1 id="boundary-title" tabindex="-1">Dito muna nagtatapos ang magagamit na bahagi.</h1>
-        <p>Hindi pa magagamit ang susunod na bahagi ng kabanata. Maaari kang bumalik sa usapan o pumili ng ibang kabanata. Hindi pa ito pagtatapos ng kabanata.</p>
-        <nav class="story-actions" aria-label="Mga kontrol sa pansamantalang hangganan">
-          <button id="boundary-back" type="button" data-story-move="back">Bumalik sa Huling Usapan</button>
-          <button type="button" data-story-chapters>Bumalik sa Mga Kabanata</button>
-          <button type="button" data-story-menu>Bumalik sa Pangunahing Menu</button>
-        </nav>
+      <!-- ======================================
+           SCREEN 4: YUGTO
+           ====================================== -->
+      <section id="yugto" class="game-screen hidden wireframe-screen yugto-layout">
+        <!-- Summary comes first in reading order and above the list on narrow screens. -->
+        <div class="yugto-summary">
+          <h2 id="chapter-title"></h2>
+          <p id="chapter-description"></p>
+        </div>
+        <aside class="yugto-panel" aria-labelledby="yugto-heading">
+          <h3 id="yugto-heading" data-fil="Mga Yugto">Mga Yugto</h3>
+          <p data-fil="Tapusin ang pagninilay upang buksan ang susunod na yugto.">Tapusin ang pagninilay upang buksan ang susunod na yugto.</p>
+          <!-- A keyboard-focusable list can scroll when more stages are added. -->
+          <div id="yugto-list" class="cards scroll-panel" tabindex="0" role="group" aria-labelledby="yugto-heading"></div>
+          <button id="back-chapters" data-fil="Bumalik">Bumalik</button>
+        </aside>
+        <div class="artwork-placeholder yugto-artwork">
+          <p data-fil="Larawan ng napiling kabanata sa hinaharap">Larawan ng napiling kabanata sa hinaharap</p>
+        </div>
       </section>
 
-      <footer class="site-footer">
-        <p>HISTORYA · Bersiyong pang-unlad</p>
-        <p>Walang kinakailangang online service.</p>
-      </footer>
-    </div>
-  </main>
+      <!-- ======================================
+           SCREEN 5: SCENARIO
+           ====================================== -->
+      <section id="scenario" class="game-screen hidden wireframe-screen scenario-layout">
+        <div class="scenario-back">
+          <button id="back-yugto" data-fil="Bumalik sa mga Yugto">Bumalik sa mga Yugto</button>
+        </div>
+        <!-- Story precedes choices in reading order; desktop CSS places it on the right. -->
+        <div class="scenario-panel scroll-panel" tabindex="0" role="region" aria-labelledby="scenario-title">
+          <p class="context"></p>
+          <p class="eyebrow" data-fil="Konteksto ng aralin - simulado ang mga desisyon">Konteksto ng aralin - simulado ang mga desisyon</p>
+          <h2 id="scenario-title"></h2>
+          <p id="setting"></p>
+          <p id="story"></p>
+          <h3 id="question"></h3>
+        </div>
+        <div class="artwork-placeholder scenario-artwork">
+          <p data-fil="Tagpong pangkasaysayan sa hinaharap">Tagpong pangkasaysayan sa hinaharap</p>
+        </div>
+        <!-- Existing A/B/C buttons are inserted here by gameplay.js. -->
+        <div id="choices" class="choices"></div>
+      </section>
 
-  <!-- Classic scripts in explicit order; no ES modules, async scripts or fetch(). -->
-  <script src="./scripts/scenario-data.js"></script>
-  <script src="./scripts/scenario-validation.js"></script>
-  <script src="./scripts/scenario-registry.js"></script>
-  <script src="./scripts/shell.js"></script>
-  <script src="./scripts/story.js"></script>
-  <script src="./scripts/navigation.js"></script>
-  <script src="./scripts/init.js"></script>
-</body>
+      <!-- ======================================
+           SCREEN 6: CONSEQUENCE
+           ====================================== -->
+      <section id="consequence" class="game-screen hidden">
+        <p class="context"></p>
+        <h2 data-fil="Bunga ng Iyong Desisyon">Bunga ng Iyong Desisyon</h2>
+        <h3 data-fil="Iyong pinili">Iyong pinili</h3>
+        <p id="selected-choice"></p>
+        <h3 data-fil="Simuladong bunga">Simuladong bunga</h3>
+        <p id="result"></p>
+        <h3 data-fil="Apat na posibleng epekto">Apat na posibleng epekto</h3>
+        <ul id="effects"></ul>
+        <p data-fil="Ang mga kulay ay gabay sa posibleng epekto lamang, hindi paghatol sa kasaysayan.">Ang mga kulay ay gabay sa posibleng epekto lamang, hindi paghatol sa kasaysayan.</p>
+        <p class="callout" data-fil="Kathang-isip na bunga lamang ito. Hindi ito dokumentadong pangyayaring pangkasaysayan.">Kathang-isip na bunga lamang ito. Hindi ito dokumentadong pangyayaring pangkasaysayan.</p>
+        <button id="to-history" data-fil="Magpatuloy">Magpatuloy</button>
+      </section>
+
+      <!-- ======================================
+           SCREEN 7: HISTORY
+           ====================================== -->
+      <section id="history" class="game-screen hidden">
+        <p class="context"></p>
+        <h2 data-fil="Ano ang Totoong Nangyari?">Ano ang Totoong Nangyari?</h2>
+        <p id="explanation"></p>
+        <p class="callout" data-fil="Hindi katumbas ng totoong kasaysayan ang simuladong bunga. Kailangan pa ng pananaliksik at beripikasyon ang nilalamang pangkasaysayan.">Hindi katumbas ng totoong kasaysayan ang simuladong bunga. Kailangan pa ng pananaliksik at beripikasyon ang nilalamang pangkasaysayan.</p>
+        <button id="to-reflection" data-fil="Magpatuloy">Magpatuloy</button>
+      </section>
+
+      <!-- ======================================
+           SCREEN 8: REFLECTION
+           ====================================== -->
+      <section id="reflection" class="game-screen hidden wireframe-screen reflection-layout">
+        <div class="reflection-back">
+          <button type="button" id="reflection-back" data-fil="Bumalik">Bumalik</button>
+        </div>
+        <div class="artwork-placeholder reflection-artwork">
+          <p data-fil="Background ng pagninilay sa hinaharap">Background ng pagninilay sa hinaharap</p>
+        </div>
+        <!-- Wide lower panel: questions on the left, answer on the right on desktop. -->
+        <div class="reflection-panel">
+          <p class="context"></p>
+          <h2 data-fil="Pag-isipan Natin">Pag-isipan Natin</h2>
+          <form id="reflection-form">
+            <ol id="reflection-questions"></ol>
+            <div class="reflection-answer">
+              <label for="answer" data-fil="Iyong kabuuang pagninilay">Iyong kabuuang pagninilay</label>
+              <textarea id="answer" rows="5" maxlength="500" aria-describedby="character-count reflection-error" required></textarea>
+              <p id="character-count" aria-live="polite" data-fil="0 / 500 character">0 / 500 character</p>
+              <p id="reflection-error" role="alert"></p>
+              <button type="submit" data-fil="Isumite ang Sagot">Isumite ang Sagot</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ======================================
+           SCREEN 9: SCENARIO COMPLETION
+           ====================================== -->
+      <section id="scenario-completion" class="game-screen hidden">
+        <p class="context"></p>
+        <h2 data-fil="Scenario completed!">Scenario completed!</h2>
+        <p id="scenario-completion-message"></p>
+        <button id="next-scenario" data-fil="Magpatuloy sa Susunod na Scenario">Magpatuloy sa Susunod na Scenario</button>
+        <button data-screen="menu" data-fil="Main Menu">Main Menu</button>
+      </section>
+
+      <!-- ======================================
+           SCREEN 10: COMPLETION
+           ====================================== -->
+      <section id="completion" class="game-screen hidden">
+        <p class="context"></p>
+        <h2 data-fil="Yugto completed!">Yugto completed!</h2>
+        <p id="completion-message"></p>
+        <button id="next-yugto" data-fil="Susunod na Yugto">Susunod na Yugto</button>
+        <button id="replay" data-fil="Ulitin ang Yugto">Ulitin ang Yugto</button>
+        <button id="completion-yugto" data-fil="Bumalik sa mga Yugto">Bumalik sa mga Yugto</button>
+        <button data-screen="menu" data-fil="Main Menu">Main Menu</button>
+      </section>
+
+      <!-- ======================================
+           SCREEN 11: CREDITS
+           ====================================== -->
+      <section id="credits" class="game-screen hidden">
+        <h2 data-fil="Mga Nakagawa">Mga Nakagawa</h2>
+        <p data-fil="Mga developer: [Mga pangalan ng Grade 10 na mag-aaral]">Mga developer: [Mga pangalan ng Grade 10 na mag-aaral]</p>
+        <p data-fil="Guro / tagapayo: [Pangalan]">Guro / tagapayo: [Pangalan]</p>
+        <p data-fil="HISTORYA research project · Phase 1 working prototype.">HISTORYA research project · Phase 1 working prototype.</p>
+        <button data-screen="menu" data-fil="Bumalik">Bumalik</button>
+        <p class="muted" data-fil="Grade 7 pilot - Research draft and fictional choices - Teacher review pending">Grade 7 pilot - Research draft and fictional choices - Teacher review pending</p>
+      </section>
+
+      <!-- ======================================
+           SCREEN 12: SETTINGS
+           ====================================== -->
+      <section id="settings" class="game-screen hidden">
+        <h2 data-fil="Mga Setting">Mga Setting
+        </h2>
+        <!-- Language preference belongs in Settings, not a global header. -->
+        <div class="language-control">
+          <label for="language-select">Wika / Language</label>
+          <select id="language-select">
+            <option value="fil">Filipino</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <button id="sound" aria-pressed="true" data-fil="Sound: ON">Sound: ON</button>
+        <p data-fil="Stored preference lamang. Wala pang audio assets.">Stored preference lamang. Wala pang audio assets.</p>
+        <button id="reset" data-fil="I-reset ang Progreso">I-reset ang Progreso</button>
+        <button data-screen="menu" data-fil="Bumalik sa Main Menu">Bumalik sa Main Menu</button>
+      </section>
+
+      <!-- ======================================
+           SCREEN 13: EXIT
+           ====================================== -->
+      <section id="exit" class="game-screen hidden">
+        <h2 data-fil="Lumabas sa laro?">Lumabas sa laro?</h2>
+        <p data-fil="Maaari mo nang isara ang tab. Ang mga natapos na yugto ay naka-save kung available ang browser storage.">Maaari mo nang isara ang tab. Ang mga natapos na yugto ay naka-save kung available ang browser storage.</p>
+        <p data-fil="Naka-save ang bawat natapos na scenario. Ang hindi pa naisumiteng sagot ay hindi mase-save.">Naka-save ang bawat natapos na scenario. Ang hindi pa naisumiteng sagot ay hindi mase-save.</p>
+        <button data-screen="menu" data-fil="Bumalik sa Main Menu">Bumalik sa Main Menu</button>
+      </section>
+    </main>
+  </body>
 </html>

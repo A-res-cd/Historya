@@ -1,0 +1,89 @@
+{
+  "chapters": [
+    {
+      "id": "spanish",
+      "title": "Kabanata 1 - Panahon ng Espanyol",
+      "description": "Mga temang mula sa reference; kailangan pang suriin ang tiyak na saklaw.",
+      "yugto": [
+        {
+          "id": "sp-y1",
+          "title": "Pagdating ng mga Espanyol (1521)",
+          "scenarios": [
+            "sp-y1-s1",
+            "sp-y1-s2"
+          ]
+        },
+        {
+          "id": "sp-y2",
+          "title": "Patakarang Kolonyal",
+          "scenarios": [
+            "sp-y2-s1"
+          ]
+        },
+        {
+          "id": "sp-y3",
+          "title": "Epekto sa Ekonomiya at Lipunan",
+          "scenarios": [
+            "sp-y3-s1"
+          ]
+        },
+        {
+          "id": "sp-y4",
+          "title": "Pagtugon ng mga Mamamayan",
+          "scenarios": [
+            "sp-y4-s1"
+          ]
+        },
+        {
+          "id": "sp-y5",
+          "title": "Pag-usbong ng Nasyonalismong Pilipino",
+          "scenarios": [
+            "sp-y5-s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "american",
+      "title": "Kabanata 2 - Panahon ng Amerikano",
+      "description": "Prototype titles lamang; hindi pa pinal na beripikadong mga aralin.",
+      "yugto": [
+        {
+          "id": "am-y1",
+          "title": "Yugto 1 - Panimulang Panahon ng Amerikano",
+          "scenarios": [
+            "am-y1-s1"
+          ]
+        },
+        {
+          "id": "am-y2",
+          "title": "Yugto 2 - Mga Patakaran sa Pamamahala",
+          "scenarios": [
+            "am-y2-s1"
+          ]
+        },
+        {
+          "id": "am-y3",
+          "title": "Yugto 3 - Mga Tugon ng mga Pilipino",
+          "scenarios": [
+            "am-y3-s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "japanese",
+      "title": "Kabanata 3 - Panahon ng Hapon",
+      "description": "Temang mula sa reference; maaari pang magdagdag ng yugto.",
+      "yugto": [
+        {
+          "id": "jp-y1",
+          "title": "Imperyalismong Hapones (1941–1945)",
+          "scenarios": [
+            "jp-y1-s1"
+          ]
+        }
+      ]
+    }
+  ]
+}
